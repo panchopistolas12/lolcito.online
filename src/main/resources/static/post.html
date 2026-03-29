@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lolcito.online</title>
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph dinámico — se llena con JS -->
+    <meta property="og:site_name" content="Lolcito.online">
+    <meta property="og:type" content="article">
+    <meta id="og-title"       property="og:title"       content="Lolcito.online">
+    <meta id="og-description" property="og:description" content="Comunidad latina de League of Legends">
+    <meta id="og-image"       property="og:image"       content="https://lolcito.online/shaco.webp">
+
+    <link rel="icon" type="image/webp" href="/shaco.webp">
+    <link rel="apple-touch-icon" href="/shaco.webp">
+    <link rel="stylesheet" href="post.css">
+</head>
+<body>
+
+<div class="post-page">
+
+    <!-- Header mínimo -->
+    <header class="post-header-bar">
+        <a href="/" class="post-logo">
+            <img src="shaco.webp" alt="Lolcito" class="post-logo__img">
+            <span class="post-logo__text">Lolcito<span>.online</span></span>
+        </a>
+    </header>
+
+    <!-- Post -->
+    <main class="post-main" id="post-main">
+        <div class="post-loading" id="post-loading">
+            <p>Cargando...</p>
+        </div>
+        <a href="/" class="post-back-btn">← Volver al Feed</a>
+
+        <article class="post-card-full" id="post-card" hidden>
+            <div class="post-card-full__header">
+                <img id="post-avatar" src="teemo.webp" alt="Avatar" class="post-avatar">
+                <div>
+                    <p id="post-usuario" class="post-usuario"></p>
+                    <p id="post-meta" class="post-meta"></p>
+                </div>
+            </div>
+
+            <p id="post-contenido" class="post-contenido"></p>
+
+            <img id="post-imagen" class="post-imagen" alt="Imagen del post" hidden>
+
+            <div class="post-reactions-bar">
+                <span id="post-gg" class="post-reaction">👍 GG <strong></strong></span>
+                <span id="post-ff" class="post-reaction">👎 FF15 <strong></strong></span>
+            </div>
+        </article>
+
+        <!-- CTA para los enemigos -->
+        <!-- Comentarios -->
+        <section class="post-comments" id="post-comments" hidden>
+            <h2 class="post-comments__title">💬 Comentarios</h2>
+            <div id="comments-container"></div>
+
+            <div class="post-comment-form" id="comment-form" hidden>
+                <input type="text" id="comment-input" class="post-comment-input" placeholder="Escribe un comentario...">
+                <button class="post-comment-btn" onclick="enviarComentario()">Enviar</button>
+            </div>
+            <p class="post-comment-login" id="comment-login" hidden>
+                <a href="/">Inicia sesión para comentar</a>
+            </p>
+        </section>
+
+    </main>
+</div>
+
+<script src="post.js"></script>
+</body>
+</html>

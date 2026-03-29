@@ -1,0 +1,53 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.2)
+
+2026-02-27T01:56:18.559Z  INFO 2869281 --- [           main] .o.LolcitoOnlineClaudeVersionApplication : Starting LolcitoOnlineClaudeVersionApplication v0.0.1-SNAPSHOT using Java 17.0.18 with PID 2869281 (/DATA/Web/lolcito.online/target/lolcitoOnlineClaudeVersion-0.0.1-SNAPSHOT.jar started by root in /DATA/Web/lolcito.online)
+2026-02-27T01:56:18.599Z  INFO 2869281 --- [           main] .o.LolcitoOnlineClaudeVersionApplication : No active profile set, falling back to 1 default profile: "default"
+2026-02-27T01:56:22.866Z  INFO 2869281 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-27T01:56:23.380Z  INFO 2869281 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 442 ms. Found 5 JPA repository interfaces.
+2026-02-27T01:56:25.988Z  INFO 2869281 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-02-27T01:56:26.036Z  INFO 2869281 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-27T01:56:26.037Z  INFO 2869281 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-27T01:56:26.147Z  INFO 2869281 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 6856 ms
+2026-02-27T01:56:26.812Z  INFO 2869281 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-02-27T01:56:27.113Z  INFO 2869281 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.1.Final
+2026-02-27T01:56:30.109Z  INFO 2869281 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-27T01:56:30.208Z  INFO 2869281 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-02-27T01:56:30.719Z  INFO 2869281 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@70ee9d31
+2026-02-27T01:56:30.723Z  INFO 2869281 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-02-27T01:56:30.845Z  WARN 2869281 --- [           main] org.hibernate.orm.jdbc                   : HHH100045: Could not obtain connection metadata: java.sql.SQLSyntaxErrorException: Unknown column 'RESERVED' in 'WHERE'
+2026-02-27T01:56:30.893Z  WARN 2869281 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: MariaDBDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-27T01:56:30.931Z  INFO 2869281 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [undefined/unknown]
+	Database driver: undefined/unknown
+	Database dialect: MariaDBDialect
+	Database version: 10.6
+	Default catalog/schema: unknown/unknown
+	Autocommit mode: undefined/unknown
+	Isolation level: NONE [default NONE]
+	JDBC fetch size: undefined/unknown
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-02-27T01:56:35.237Z  INFO 2869281 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-27T01:56:35.882Z  INFO 2869281 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-27T01:56:36.217Z  INFO 2869281 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-27T01:56:42.625Z  INFO 2869281 --- [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-02-27T01:56:44.215Z  INFO 2869281 --- [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Starting...
+2026-02-27T01:56:44.218Z  INFO 2869281 --- [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@146b1d42]]
+2026-02-27T01:56:44.221Z  INFO 2869281 --- [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Started.
+2026-02-27T01:56:44.286Z  INFO 2869281 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-02-27T01:56:44.325Z  INFO 2869281 --- [           main] .o.LolcitoOnlineClaudeVersionApplication : Started LolcitoOnlineClaudeVersionApplication in 28.803 seconds (process running for 30.602)
+2026-02-27T01:56:45.031Z  INFO 2869281 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-27T01:56:45.032Z  INFO 2869281 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-02-27T01:56:45.041Z  INFO 2869281 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 9 ms
+2026-02-27T01:57:29.832Z  WARN 2869281 --- [nio-8080-exec-3] org.hibernate.orm.jdbc.error             : HHH000247: ErrorCode: 1364, SQLState: HY000
+2026-02-27T01:57:29.832Z  WARN 2869281 --- [nio-8080-exec-3] org.hibernate.orm.jdbc.error             : Field 'emisor_id' doesn't have a default value
+2026-02-27T01:57:44.243Z  INFO 2869281 --- [MessageBroker-1] o.s.w.s.c.WebSocketMessageBrokerStats    : WebSocketSession[3 current WS(3)-HttpStream(0)-HttpPoll(0), 4 total, 0 closed abnormally (0 connect failure, 0 send limit, 0 transport error)], stompSubProtocol[processed CONNECT(4)-CONNECTED(4)-DISCONNECT(0)], stompBrokerRelay[null], inboundChannel[pool size = 4, active threads = 0, queued tasks = 0, completed tasks = 27], outboundChannel[pool size = 4, active threads = 0, queued tasks = 0, completed tasks = 5], sockJsScheduler[pool size = 2, active threads = 1, queued tasks = 4, completed tasks = 15]

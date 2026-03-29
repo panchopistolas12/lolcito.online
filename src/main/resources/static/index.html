@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Principal -->
+    <title>Lolcito.online | Comunidad de League of Legends LAS y LAN</title>
+    <meta name="description" content="La comunidad chilena y latina de League of Legends. Busca duo, comparte clips, memes y discute sobre LoL en LAS y LAN.">
+    <meta name="keywords" content="league of legends, LAS, LAN, duo, buscar duo, comunidad lol chile, lolcito">
+    <meta name="author" content="Lolcito.online">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://lolcito.online">
+
+    <!-- Open Graph (Para compartir en redes sociales) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lolcito.online">
+    <meta property="og:title" content="Lolcito.online | Comunidad LoL LAS y LAN">
+    <meta property="og:description" content="Busca duo, comparte memes y conecta con la comunidad latina de League of Legends.">
+    <meta property="og:image" content="https://lolcito.online/shaco.webp">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lolcito.online | Comunidad LoL LAS y LAN">
+    <meta name="twitter:description" content="Busca duo, comparte memes y conecta con la comunidad latina de League of Legends.">
+    <meta name="twitter:image" content="https://lolcito.online/shaco.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="/shaco.webp">
+    <link rel="apple-touch-icon" href="/shaco.webp">
+
+    <!-- Schema.org (Google entiende mejor tu página) -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Lolcito.online",
+            "url": "https://lolcito.online",
+            "description": "Comunidad chilena y latina de League of Legends",
+            "inLanguage": "es-CL"
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header" role="banner">
+    <div class="header__inner">
+        <a href="/" class="header__logo" aria-label="Lolcito.online - Inicio">
+            <img src="shaco.webp" alt="Shaco logo Lolcito" class="header__logo-img">
+            <span class="header__logo-text">Lolcito<span class="header__logo-accent">.online</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Navegación principal">
+            <ul class="nav__list" role="list">
+                <li class="nav__item">
+                    <a href="#feed" class="nav__link nav__link--active" id="nav-feed" aria-current="page">
+                        <span class="nav__icon" aria-hidden="true">🔥</span>
+                        <span class="nav__text">La Grieta</span>
+                    </a>
+                </li>
+                <li class="nav__item">
+                    <a href="#duo" class="nav__link" id="nav-duo">
+                        <span class="nav__icon" aria-hidden="true">⚔️</span>
+                        <span class="nav__text">Buscar Duo</span>
+                    </a>
+                </li>    
+                <li class="nav__item">
+                    <a href="#eventos" class="nav__link" id="nav-eventos">
+                        <span class="nav__icon" aria-hidden="true">📅</span>
+                        <span class="nav__text">Eventos</span>
+                    </a>
+                </li>
+                <li class="nav__item">
+                    <a href="#perfil" class="nav__link" id="nav-perfil">
+                        <span class="nav__icon" aria-hidden="true">👤</span>
+                        <span class="nav__text">Mi Perfil</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="header__actions">
+            <!-- Campana de notificaciones (solo con sesión) -->
+            <div class="notif-bell" id="notif-bell" style="display:none;">
+                <button class="notif-bell__btn" id="btn-notif" aria-label="Notificaciones" type="button">
+                    🔔
+                    <span class="notif-bell__badge" id="notif-badge" style="display:none;">0</span>
+                </button>
+                <div class="notif-panel" id="notif-panel" style="display:none;">
+                    <div class="notif-panel__header">
+                        <span>Notificaciones</span>
+                        <button class="notif-clear" id="btn-notif-clear" type="button">Limpiar</button>
+                    </div>
+                    <ul class="notif-list" id="notif-list">
+                        <li class="notif-empty">No tienes notificaciones</li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Mensajes Directos (solo con sesión) -->
+            <button class="btn-mensajes" id="btn-mensajes" onclick="abrirPanelChat()" aria-label="Mensajes directos" type="button" style="display:none;">
+                ✉️
+                <span class="btn-mensajes__badge" id="chat-badge"></span>
+            </button>
+            <button id="btn-login" class="btn btn--primary" type="button">
+                Ingresar / Registro
+            </button>
+            <!-- Notas de Parche (siempre visible) -->
+            <a href="/patchnotes.html" class="btn-patchnotes" title="Notas de Parche v2.0" aria-label="Ver notas de parche">
+                📋
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- LAYOUT PRINCIPAL -->
+<div class="layout">
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="main-content" class="layout__main">
+
+        <!-- SECCIÓN FEED -->
+        <section id="section-feed" class="section" aria-labelledby="feed-title">
+            <h1 id="feed-title" class="visually-hidden">Muro de la Comunidad — La Grieta</h1>
+
+            <!-- Formulario crear post -->
+            <div class="create-post" role="region" aria-label="Crear publicación">
+                <div class="create-post__header">
+                    <span class="create-post__header-icon">⚔️</span>
+                    <span class="create-post__header-text">¿Qué está pasando en La Grieta hoy?</span>
+                </div>
+                <form id="form-create-post" class="create-post__form" enctype="multipart/form-data" novalidate>
+                    <textarea
+                            class="create-post__textarea"
+                            name="contenido"
+                            placeholder="Comparte tu jugada, tu rabia o tu meme del día..."
+                            maxlength="280"
+                            required
+                            aria-label="Contenido del post"
+                            aria-required="true"></textarea>
+
+                    <!-- Preview de imagen -->
+                    <div id="img-preview-wrap" style="display:none; margin-bottom:10px;">
+                        <div style="position:relative; display:inline-block;">
+                            <img id="img-preview" src="" alt="Preview" style="max-height:180px; max-width:100%; border-radius:10px; border:1px solid rgba(200,155,60,0.3);">
+                            <button type="button" id="btn-remove-img" style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,0.7);border:none;color:#fff;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:0.8rem;line-height:1;" aria-label="Quitar imagen">✕</button>
+                        </div>
+                    </div>
+
+                    <div class="create-post__actions">
+                        <label class="create-post__file-label" for="post-image">
+                            <span aria-hidden="true">🖼️</span> Imagen
+                            <input
+                                    type="file"
+                                    id="post-image"
+                                    name="image"
+                                    accept="image/*"
+                                    class="visually-hidden"
+                                    aria-label="Subir imagen al post">
+                        </label>
+
+                        <select name="tipo" class="create-post__select" required aria-label="Categoría del post" aria-required="true">
+                            <option value="" disabled selected>Categoría</option>
+                            <option value="DISCUSION">💬 Discusión</option>
+                            <option value="MEME">🤣 Meme</option>
+                            <option value="RAGE">🤬 Desahogo</option>
+                            <option value="CLIP">🎥 Clip</option>
+                        </select>
+
+                        <button type="submit" class="btn btn--gold">Publicar</button>
+                    </div>
+
+                    <small class="create-post__legal">
+                        Al publicar aceptas los
+                        <button type="button" class="btn-link" onclick="abrirModal('modal-terms')">Términos y Condiciones</button>.
+                    </small>
+                </form>
+            </div>
+
+            <!-- Feed de posts -->
+            <div id="posts-feed" class="feed" role="feed" aria-busy="true" aria-label="Publicaciones de la comunidad">
+                <p class="feed__loading">Cargando publicaciones de la Grieta...</p>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DUO -->
+        <section id="section-duo" class="section" aria-labelledby="duo-title" hidden>
+            <h1 id="duo-title" class="section__title">Encuentra tu Duo</h1>
+
+            <!-- Crear solicitud duo -->
+            <div class="create-post" role="region" aria-label="Publicar solicitud de duo">
+                <h2 class="create-post__subtitle">📢 Publicar Solicitud</h2>
+                <form id="form-create-duo" class="create-post__form" novalidate>
+                    <div class="create-post__row">
+                        <select name="region" class="create-post__select" required aria-label="Región">
+                            <option value="" disabled selected>Región</option>
+                            <option value="LAS">LAS</option>
+                            <option value="LAN">LAN</option>
+                            <option value="BR">BR</option>
+                        </select>
+
+                        <select name="rol" class="create-post__select" required aria-label="Tu rol">
+                            <option value="" disabled selected>Tu Rol</option>
+                            <option value="TOP">⚔️ Top</option>
+                            <option value="JUNGLE">🌲 Jungla</option>
+                            <option value="MID">🔥 Mid</option>
+                            <option value="ADC">🏹 ADC</option>
+                            <option value="SUPPORT">🛡️ Soporte</option>
+                        </select>
+
+                        <input
+                                type="text"
+                                name="discordId"
+                                class="create-post__input"
+                                placeholder="Discord (Ej: Faker#1234)"
+                                required
+                                aria-label="Usuario de Discord">
+                    </div>
+
+                    <textarea
+                            name="contenido"
+                            class="create-post__textarea"
+                            placeholder="¿Qué buscas? (Ej: Busco main Lulu para subir a Diamante, juego de noche)"
+                            required
+                            aria-label="Descripción de búsqueda de duo"></textarea>
+
+                    <button type="submit" class="btn btn--primary btn--full">Publicar Solicitud</button>
+                </form>
+            </div>
+
+            <!-- Filtros duo -->
+            <form id="duo-filters" class="filters" role="search" aria-label="Filtrar búsquedas de duo">
+                <select name="region" id="filter-region" class="filters__select" aria-label="Filtrar por región">
+                    <option value="">Todas las Regiones</option>
+                    <option value="LAS">LAS</option>
+                    <option value="LAN">LAN</option>
+                    <option value="BR">BR</option>
+                </select>
+
+                <select name="elo" id="filter-elo" class="filters__select" aria-label="Filtrar por elo">
+                    <option value="">Cualquier Elo</option>
+                    <option value="HIERRO">Hierro</option>
+                    <option value="BRONCE">Bronce</option>
+                    <option value="PLATA">Plata</option>
+                    <option value="ORO">Oro</option>
+                    <option value="PLATINO">Platino</option>
+                    <option value="ESMERALDA">Esmeralda</option>
+                    <option value="DIAMANTE">Diamante</option>
+                    <option value="MASTER">Master</option>
+                    <option value="GRANDMASTER">Grandmaster</option>
+                    <option value="CHALLENGER">Challenger</option>
+                </select>
+
+                <select name="role" id="filter-role" class="filters__select" aria-label="Filtrar por rol">
+                    <option value="">Cualquier Rol</option>
+                    <option value="TOP">Top</option>
+                    <option value="JUNGLE">Jungla</option>
+                    <option value="MID">Mid</option>
+                    <option value="ADC">ADC</option>
+                    <option value="SUPPORT">Soporte</option>
+                </select>
+
+                <button type="button" class="btn btn--primary" onclick="aplicarFiltrosDuo()">Filtrar</button>
+            </form>
+
+            <!-- Grid de duos -->
+            <div id="duo-grid" class="duo-grid" role="list" aria-label="Solicitudes de duo"></div>
+        </section>
+
+        <!-- SECCIÓN PERFIL -->
+        <section id="section-perfil" class="section" aria-labelledby="profile-title" hidden>
+            <h1 id="profile-title" class="visually-hidden">Mi Perfil de Invocador</h1>
+
+            <article class="profile-card" aria-label="Perfil de usuario">
+                <div class="profile-card__avatar-wrap">
+                    <img id="perfil-avatar-img" src="teemo.webp" alt="Avatar del invocador" class="profile-card__avatar">
+                </div>
+                <h2 id="perfil-nombre" class="profile-card__name">AnonimoLAS</h2>
+                <span id="perfil-liga" class="badge badge--rank">ORO IV</span>
+                <p id="perfil-region" class="profile-card__region">Región: LAS</p>
+
+                <div class="profile-card__foro">
+                    <span id="perfil-rango-foro" class="badge badge--rank">🪨 HIERRO</span>
+                    <span id="perfil-puntos-foro" class="profile-card__puntos">0 pts</span>
+                </div>
+                <p class="profile-card__foro-label">Rango del Foro</p>
+
+                <div class="profile-card__follow-stats">
+                    <div class="follow-stat">
+                        <span id="perfil-seguidores" class="follow-stat__num">0</span>
+                        <span class="follow-stat__label">Seguidores</span>
+                    </div>
+                    <div class="follow-stat">
+                        <span id="perfil-siguiendo" class="follow-stat__num">0</span>
+                        <span class="follow-stat__label">Siguiendo</span>
+                    </div>
+                </div>
+
+                <button id="btn-editar-perfil" class="btn btn--primary" type="button">Editar Perfil</button>
+            </article>
+            
+            <!-- RANKINGS -->
+            <div class="rankings-wrap">
+                <div class="ranking-card">
+                    <h3 class="ranking-card__title">👥 Top Seguidores</h3>
+                    <ol id="ranking-elo" class="ranking-list">
+                        <li class="ranking-list__loading">Cargando...</li>
+                    </ol>
+                </div>
+                <div class="ranking-card">
+                    <h3 class="ranking-card__title">🏆 Top Foro</h3>
+                    <ol id="ranking-foro" class="ranking-list">
+                        <li class="ranking-list__loading">Cargando...</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        <section id="section-eventos" class="section" aria-labelledby="eventos-title" hidden>
+            <h1 id="eventos-title" class="section__title">📅 Calendario de Eventos</h1>
+            <p style="color:var(--color-text-muted); margin-bottom: 20px;">Próximos torneos, clash y eventos especiales de la comunidad.</p>
+            
+            <div id="eventos-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+                <p class="feed__loading">Cargando eventos...</p>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Filtros del feed">
+        <div class="widget">
+            <h2 class="widget__title">📂 Filtrar Feed</h2>
+            <nav aria-label="Filtros de categoría">
+                <ul class="filter-list" role="list">
+                    <li>
+                        <button class="filter-btn" onclick="activarMiFeed(this)" type="button" aria-pressed="false">
+                            ⭐ Mi Feed
+                        </button>
+                    </li>
+                    <li>
+                        <button class="filter-btn filter-btn--active" onclick="filtrarFeed('TODO', this)" type="button" aria-pressed="true">
+                            🌍 Ver Todo
+                        </button>
+                    </li>
+                    <li>
+                        <button class="filter-btn" onclick="filtrarFeed('DISCUSION', this)" type="button" aria-pressed="false">
+                            💬 Discusión
+                        </button>
+                    </li>
+                    <li>
+                        <button class="filter-btn" onclick="filtrarFeed('MEME', this)" type="button" aria-pressed="false">
+                            🤣 Memes
+                        </button>
+                    </li>
+                    <li>
+                        <button class="filter-btn" onclick="filtrarFeed('RAGE', this)" type="button" aria-pressed="false">
+                            🤬 Desahogo
+                        </button>
+                    </li>
+                    <li>
+                        <button class="filter-btn" onclick="filtrarFeed('CLIP', this)" type="button" aria-pressed="false">
+                            🎥 Jugadas
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="widget">
+            <h2 class="widget__title">🏆 Rangos del Foro</h2>
+            <ul class="filter-list" role="list">
+                <li style="padding:6px 0;font-size:0.82rem;color:var(--color-text-muted);">🪨 <strong style="color:#6b7280">Hierro</strong> — 0 pts</li>
+                <li style="padding:6px 0;font-size:0.82rem;color:var(--color-text-muted);">🥉 <strong style="color:#92400e">Bronce</strong> — 50 pts</li>
+                <li style="padding:6px 0;font-size:0.82rem;color:var(--color-text-muted);">🥈 <strong style="color:#9ca3af">Plata</strong> — 150 pts</li>
+                <li style="padding:6px 0;font-size:0.82rem;color:var(--color-text-muted);">🥇 <strong style="color:#c89b3c">Oro</strong> — 300 pts</li>
+                <li style="padding:6px 0;font-size:0.82rem;color:var(--color-text-muted);">💎 <strong style="color:#2dd4bf">Platino</strong> — 600 pts</li>
+                <li style="padding:6px 0;font-size:0.82rem;color:var(--color-text-muted);">💚 <strong style="color:#34d399">Esmeralda</strong> — 1000 pts</li>
+                <li style="padding:6px 0;font-size:0.82rem;color:var(--color-text-muted);">💠 <strong style="color:#60a5fa">Diamante</strong> — 1500 pts</li>
+                <li style="padding:6px 0;font-size:0.82rem;color:var(--color-text-muted);">👑 <strong style="color:#a78bfa">Master</strong> — 2500 pts</li>
+                <li style="padding:6px 0;font-size:0.82rem;color:var(--color-text-muted);">🔥 <strong style="color:#f59e0b">Challenger</strong> — 5000 pts</li>
+            </ul>
+            <hr style="border-color:rgba(255,255,255,0.06);margin:12px 0;">
+            <p style="font-size:0.75rem;color:var(--color-text-dim);line-height:1.5;">
+                📋 Publicar +10 pts<br>
+                👍 Recibir GG +5 pts<br>
+                💬 Comentar +3 pts
+            </p>
+        </div>
+    </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer" role="contentinfo">
+    <div class="footer__inner">
+        <p class="footer__copy">&copy; 2026 Lolcito.online — Hecho por fans para fans.</p>
+        <nav aria-label="Enlaces legales">
+            <ul class="footer__links" role="list">
+                <li><button type="button" class="btn-link" onclick="abrirModal('modal-terms')">Términos y Condiciones</button></li>
+                <li><button type="button" class="btn-link" onclick="abrirModal('modal-privacy')">Política de Privacidad</button></li>
+                <li><button type="button" class="btn-link" onclick="abrirModal('modal-rules')">Reglas</button></li>
+            </ul>
+        </nav>
+        <p class="footer__disclaimer">Lolcito.online no está afiliado con Riot Games.</p>
+    </div>
+</footer>
+
+<!-- MODALES LEGALES -->
+<dialog id="modal-terms" class="modal" aria-labelledby="terms-title">
+    <form method="dialog">
+        <h2 id="terms-title" class="modal__title">📜 Términos y Condiciones</h2>
+        <div class="modal__content">
+            <p><strong>1. Aceptación:</strong> Al usar Lolcito.online aceptas no fedear intencionalmente.</p>
+            <p><strong>2. Contenido:</strong> Todo lo que publiques es tu responsabilidad.</p>
+            <p><strong>3. Moderación:</strong> Nos reservamos el derecho de eliminar contenido que infrinja las reglas.</p>
+        </div>
+        <div class="modal__actions">
+            <button value="cancel" class="btn btn--primary">Entendido</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="modal-privacy" class="modal" aria-labelledby="privacy-title">
+    <form method="dialog">
+        <h2 id="privacy-title" class="modal__title">🔒 Política de Privacidad</h2>
+        <div class="modal__content">
+            <p><strong>1. Datos:</strong> Solo guardamos tu usuario, rango y foto de perfil.</p>
+            <p><strong>2. Uso:</strong> No vendemos ni compartimos tu información con terceros.</p>
+            <p><strong>3. Cookies:</strong> Usamos almacenamiento local para mantener tu sesión.</p>
+        </div>
+        <div class="modal__actions">
+            <button value="cancel" class="btn btn--primary">Aceptar</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="modal-rules" class="modal" aria-labelledby="rules-title">
+    <form method="dialog">
+        <h2 id="rules-title" class="modal__title">⚖️ Reglas de la Comunidad</h2>
+        <div class="modal__content">
+            <p>🚫 <strong>Nada de toxicidad</strong> — Respeta a los demás invocadores.</p>
+            <p>🚫 <strong>No spam</strong> — No repitas contenido ni hagas publicidad.</p>
+            <p>🚫 <strong>Contenido +18 prohibido</strong> — Esto es para toda la comunidad.</p>
+        </div>
+        <div class="modal__actions">
+            <button value="cancel" class="btn btn--primary">Prometo cumplir</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- MODAL REPORTE -->
+<dialog id="modal-report" class="modal" aria-labelledby="report-title">
+    <h2 id="report-title" class="modal__title modal__title--danger">🚨 Reportar Contenido</h2>
+    <input type="hidden" id="report-post-id">
+
+    <label class="form-label" for="report-reason">Razón Principal</label>
+    <select id="report-reason" class="form-select" required>
+        <option value="Toxicidad">Toxicidad / Insultos</option>
+        <option value="Spam">Spam / Publicidad</option>
+        <option value="Inapropiado">Contenido Inapropiado (+18)</option>
+        <option value="Troll">Troll / Feeding</option>
+    </select>
+
+    <label class="form-label" for="report-details">Detalles (Opcional)</label>
+    <textarea id="report-details" class="form-textarea" placeholder="Escribe aquí el motivo específico..."></textarea>
+
+    <div class="modal__actions modal__actions--between">
+        <button type="button" class="btn btn--ghost" onclick="document.getElementById('modal-report').close()">Cancelar</button>
+        <button type="button" class="btn btn--danger" onclick="enviarReporteBackend()">Enviar Reporte</button>
+    </div>
+</dialog>
+
+<!-- MODAL AUTH -->
+<dialog id="modal-auth" class="modal" aria-labelledby="auth-title">
+    <h2 id="auth-title" class="visually-hidden">Iniciar sesión o registrarse</h2>
+
+    <div class="auth-tabs" role="tablist">
+        <button class="auth-tab auth-tab--active" id="tab-login" role="tab" aria-selected="true" aria-controls="form-login" onclick="mostrarFormAuth('login')" type="button">Ingresar</button>
+        <button class="auth-tab" id="tab-registro" role="tab" aria-selected="false" aria-controls="form-registro" onclick="mostrarFormAuth('registro')" type="button">Registrarse</button>
+    </div>
+
+    <form id="form-login" class="auth-form" novalidate>
+        <label class="form-label" for="login-email">Correo Electrónico</label>
+        <input type="email" id="login-email" name="email" class="form-input" placeholder="invocador@correo.com" required>
+
+        <label class="form-label" for="login-password">Contraseña</label>
+        <input type="password" id="login-password" name="password" class="form-input" placeholder="••••••••" required>
+
+        <button type="submit" class="btn btn--primary btn--full">Entrar a La Grieta</button>
+    </form>
+
+    <form id="form-registro" class="auth-form" hidden enctype="multipart/form-data" novalidate>
+        <label class="form-label" for="reg-invocador">Nombre de Invocador</label>
+        <input type="text" id="reg-invocador" name="nombreInvocador" class="form-input" placeholder="Faker#LAS" required>
+
+        <label class="form-label">Elige tu invocador</label>
+        <input type="hidden" id="reg-avatar-predeterminado" name="avatarPredeterminado" value="teemo">
+        <div class="champion-picker">
+            <label class="champion-option">
+                <input type="radio" name="championPick" value="teemo" checked>
+                <img src="teemo.webp" alt="Teemo">
+                <span>Teemo</span>
+            </label>
+            <label class="champion-option">
+                <input type="radio" name="championPick" value="tristana">
+                <img src="tristana.webp" alt="Tristana">
+                <span>Tristana</span>
+            </label>
+            <label class="champion-option">
+                <input type="radio" name="championPick" value="veigar">
+                <img src="veigar.webp" alt="Veigar">
+                <span>Veigar</span>
+            </label>
+            <label class="champion-option">
+                <input type="radio" name="championPick" value="heimerdinger">
+                <img src="heimerdinger.webp" alt="Heimerdinger">
+                <span>Heimer</span>
+            </label>
+            <label class="champion-option">
+                <input type="radio" name="championPick" value="rumble">
+                <img src="rumble.webp" alt="Rumble">
+                <span>Rumble</span>
+            </label>
+        </div>
+
+        <label class="form-label" for="reg-avatar" style="margin-top:10px; font-size:0.8rem; color: var(--color-text-dim)">
+            O sube tu propia foto (Opcional)
+        </label>
+        <input type="file" id="reg-avatar" name="avatar" class="form-input" accept="image/*">
+
+        <div class="form-row">
+            <div>
+                <label class="form-label" for="reg-region">Región</label>
+                <select id="reg-region" name="region" class="form-select" required>
+                    <option value="LAS">LAS</option>
+                    <option value="LAN">LAN</option>
+                    <option value="BR">BR</option>
+                </select>
+            </div>
+            <div>
+                <label class="form-label" for="reg-liga">Liga</label>
+                <select id="reg-liga" name="liga" class="form-select" required>
+                    <option value="UNRANKED">Unranked</option>
+                    <option value="HIERRO">Hierro</option>
+                    <option value="BRONCE">Bronce</option>
+                    <option value="PLATA">Plata</option>
+                    <option value="ORO">Oro</option>
+                    <option value="PLATINO">Platino</option>
+                    <option value="ESMERALDA">Esmeralda</option>
+                    <option value="DIAMANTE">Diamante</option>
+                    <option value="MASTER">Master</option>
+                    <option value="GRANDMASTER">Grandmaster</option>
+                    <option value="CHALLENGER">Challenger</option>
+                </select>
+            </div>
+        </div>
+
+        <label class="form-label" for="reg-email">Correo Electrónico</label>
+        <input type="email" id="reg-email" name="email" class="form-input" placeholder="invocador@correo.com" required>
+
+        <label class="form-label" for="reg-password">Contraseña</label>
+        <input type="password" id="reg-password" name="password" class="form-input" placeholder="••••••••" required>
+
+        <button type="submit" class="btn btn--primary btn--full">Crear Cuenta</button>
+    </form>
+
+    <button type="button" class="btn btn--ghost btn--full" onclick="document.getElementById('modal-auth').close()">Cancelar</button>
+</dialog>
+
+<!-- MODAL EDITAR PERFIL -->
+<dialog id="modal-edit-profile" class="modal" aria-labelledby="edit-title">
+    <h2 id="edit-title" class="modal__title">✏️ Editar Perfil</h2>
+    <form id="form-edit-profile" enctype="multipart/form-data" novalidate>
+        <label class="form-label" for="edit-avatar">Cambiar Foto (Opcional)</label>
+        <input type="file" id="edit-avatar" name="avatar" class="form-input" accept="image/*">
+
+        <label class="form-label" for="edit-invocador">Nombre de Invocador</label>
+        <input type="text" id="edit-invocador" name="nombreInvocador" class="form-input" required>
+
+        <label class="form-label" for="edit-region">Región</label>
+        <select id="edit-region" name="region" class="form-select">
+            <option value="LAS">LAS</option>
+            <option value="LAN">LAN</option>
+            <option value="BR">BR</option>
+        </select>
+
+        <label class="form-label" for="edit-liga">Liga Actual</label>
+        <select id="edit-liga" name="liga" class="form-select">
+            <option value="UNRANKED">Unranked</option>
+            <option value="HIERRO">Hierro</option>
+            <option value="BRONCE">Bronce</option>
+            <option value="PLATA">Plata</option>
+            <option value="ORO">Oro</option>
+            <option value="PLATINO">Platino</option>
+            <option value="ESMERALDA">Esmeralda</option>
+            <option value="DIAMANTE">Diamante</option>
+            <option value="MASTER">Master</option>
+            <option value="GRANDMASTER">Grandmaster</option>
+            <option value="CHALLENGER">Challenger</option>
+        </select>
+
+        <div class="modal__actions modal__actions--between">
+            <button type="button" class="btn btn--ghost" onclick="document.getElementById('modal-edit-profile').close()">Cancelar</button>
+            <button type="submit" class="btn btn--primary">Guardar Cambios</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- MODAL SUGERENCIAS -->
+<dialog id="modal-suggestion" class="modal" aria-labelledby="suggestion-title">
+    <h2 id="suggestion-title" class="modal__title">🧪 Laboratorio de Ideas</h2>
+    <p class="modal__subtitle">¿Qué te gustaría que mejoráramos?</p>
+
+    <textarea id="txt-sugerencia" class="form-textarea" placeholder="Escribe tu idea aquí..."></textarea>
+    <button type="button" class="btn btn--primary btn--full" onclick="enviarSugerencia()">🚀 Enviar Idea</button>
+
+    <hr class="modal__divider">
+
+    <h3 class="modal__subtitle" style="text-align:center;">💖 Agradecimientos</h3>
+    <div class="thanks-columns">
+
+        <div class="thanks-group">
+            <p class="thanks-group__label">⚙️ Devs</p>
+            <div class="thanks-grid">
+                <figure class="thanks-card">
+                    <img src="perro_con_sal.webp" alt="Perro con Sal" class="thanks-card__img">
+                    <figcaption>
+                        <strong class="thanks-card__name">"Perro con Sal"</strong>
+                        <p class="thanks-card__desc">Hosteo la página</p>
+                    </figcaption>
+                </figure>
+                <figure class="thanks-card">
+                    <img src="pancho.webp" alt="Chita Manchitas" class="thanks-card__img">
+                    <figcaption>
+                        <strong class="thanks-card__name">"Chita Manchitas"</strong>
+                        <p class="thanks-card__desc">Creó la página web</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <div class="thanks-group">
+            <p class="thanks-group__label">🎨 Diseño</p>
+            <div class="thanks-grid">
+                <figure class="thanks-card">
+                    <img src="teemo.webp" alt="Fushiguro03" class="thanks-card__img">
+                    <figcaption>
+                        <strong class="thanks-card__name">"Fushiguro03"</strong>
+                        <p class="thanks-card__desc">Diseñó al Teemo</p>
+                    </figcaption>
+                </figure>
+                <figure class="thanks-card">
+                    <img src="pancha.webp" alt="PanchaPistolas" class="thanks-card__img">
+                    <figcaption>
+                        <strong class="thanks-card__name">"PanchaPistolas"</strong>
+                        <p class="thanks-card__desc">Creó a los demás Yordles</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+
+    </div>
+
+    <button type="button" class="btn btn--ghost btn--full" onclick="document.getElementById('modal-suggestion').close()">Cerrar</button>
+</dialog>
+
+<!-- BOTÓN FLOTANTE SHACO -->
+<button id="btn-suggestion" class="shaco-btn" type="button" onclick="document.getElementById('modal-suggestion').showModal()" aria-label="Abrir sugerencias">
+    <img src="shaco.webp" alt="" aria-hidden="true">
+</button>
+
+<!-- OVERLAY CHAT -->
+<div class="chat-overlay" id="chat-overlay"></div>
+
+<!-- PANEL DE MENSAJES DIRECTOS -->
+<div class="chat-panel" id="chat-panel">
+    <div class="chat-panel__header">
+        <button class="chat-panel__back" id="chat-back-btn" onclick="volverContactos()">← Volver</button>
+        <span class="chat-panel__title" id="chat-panel-title">✉️ Mensajes</span>
+        <button class="chat-panel__close" onclick="cerrarPanelChat()" aria-label="Cerrar">✕</button>
+    </div>
+
+    <!-- VISTA CONTACTOS -->
+    <div id="chat-contacts-wrap" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+        <div class="chat-contacts" id="chat-contacts-list"></div>
+        <div class="chat-new">
+            <input type="text" class="chat-new__input" id="chat-new-input"
+                   placeholder="🔍 Buscar invocador..."
+                   style="width:100%;">
+            <div id="chat-user-list" class="chat-user-list"></div>
+        </div>
+    </div>
+
+    <!-- VISTA CONVERSACIÓN -->
+    <div class="chat-conversation" id="chat-conversation">
+        <div class="chat-conv__header">
+            <img src="teemo.webp" id="chat-conv-avatar" class="chat-conv__avatar" alt="Avatar">
+            <div>
+                <p class="chat-conv__name" id="chat-conv-nombre"></p>
+                <p class="chat-conv__liga" id="chat-conv-liga"></p>
+            </div>
+        </div>
+        <div class="chat-messages" id="chat-messages-list"></div>
+        <div class="chat-input-row">
+            <textarea class="chat-input" id="chat-input-msg" placeholder="Escribe un mensaje..." rows="1"></textarea>
+            <button class="chat-send-btn" onclick="enviarMensajeChat()" aria-label="Enviar">➤</button>
+        </div>
+    </div>
+</div>
+
+<!-- WebSocket libs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+<script src="app.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

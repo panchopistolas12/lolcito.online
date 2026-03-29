@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil — Lolcito.online</title>
+    <link rel="icon" type="image/webp" href="/shaco.webp">
+    <link rel="apple-touch-icon" href="/shaco.webp">
+    <link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="perfil-header-bar">
+    <a href="/" class="perfil-logo">
+        <img src="shaco.webp" alt="Lolcito" class="perfil-logo__img">
+        <span class="perfil-logo__text">Lolcito<span>.online</span></span>
+    </a>
+</header>
+
+<main class="perfil-main">
+
+    <!-- Loading -->
+    <div id="perfil-loading" class="perfil-loading">
+        <p>Cargando perfil...</p>
+    </div>
+
+    <!-- Error -->
+    <div id="perfil-error" class="perfil-error" hidden>
+        <p>❌ Invocador no encontrado.</p>
+        <a href="/">← Volver al Feed</a>
+    </div>
+
+    <!-- Perfil -->
+    <div id="perfil-contenido" hidden>
+
+        <!-- Card de perfil -->
+        <div class="perfil-card">
+            <div class="perfil-card__banner"></div>
+            <div class="perfil-card__body">
+                <img id="perfil-avatar" src="teemo.webp" alt="Avatar" class="perfil-avatar">
+                <div class="perfil-info">
+                    <h1 id="perfil-nombre" class="perfil-nombre"></h1>
+                    <div class="perfil-badges">
+                        <span class="badge-lol" id="perfil-elo">⚔️ LoL: —</span>
+                        <span class="badge-foro" id="perfil-rango-foro">🪨 Foro: HIERRO</span>
+                        <span class="badge-region" id="perfil-region">🌐 —</span>
+                    </div>
+                    <p class="perfil-puntos" id="perfil-puntos">0 pts en el foro</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="perfil-stats">
+                <div class="perfil-stat">
+                    <span class="perfil-stat__num" id="stat-seguidores">0</span>
+                    <span class="perfil-stat__label">Seguidores</span>
+                </div>
+                <div class="perfil-stat">
+                    <span class="perfil-stat__num" id="stat-siguiendo">0</span>
+                    <span class="perfil-stat__label">Siguiendo</span>
+                </div>
+                <div class="perfil-stat">
+                    <span class="perfil-stat__num" id="stat-posts">0</span>
+                    <span class="perfil-stat__label">Posts</span>
+                </div>
+            </div>
+
+            <!-- Botón seguir -->
+            <div class="perfil-acciones" id="perfil-acciones" hidden>
+                <button class="btn-seguir-perfil" id="btn-seguir-perfil" onclick="toggleSeguir()">
+                    + Seguir
+                </button>
+                <button class="btn-mensaje-perfil" id="btn-mensaje-perfil" onclick="irAlChat()">
+                    ✉️ Mensaje
+                </button>
+            </div>
+        </div>
+
+        <!-- Posts del usuario -->
+        <section class="perfil-posts">
+            <h2 class="perfil-posts__title">⚔️ Posts de <span id="perfil-nombre-posts"></span></h2>
+            <div id="perfil-posts-lista" class="perfil-posts__lista">
+                <p class="perfil-posts__empty">Cargando posts...</p>
+            </div>
+        </section>
+
+    </div>
+<div class="perfil-badges">
+        <span class="badge-lol" id="perfil-elo">⚔️ LoL: —</span>
+        <span class="badge-foro" id="perfil-rango-foro">🪨 Foro: HIERRO</span>
+        <span class="badge-region" id="perfil-region">🌐 —</span>
+          </div>
+        <p class="perfil-puntos" id="perfil-puntos">0 pts en el foro</p>
+                    
+        <div id="perfil-insignias" style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;"></div>
+     </div>
+</main>
+
+<script src="perfil.js"></script>
+</body>
+</html>

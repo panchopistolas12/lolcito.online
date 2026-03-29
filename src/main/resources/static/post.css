@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+    --color-bg:          #07101a;
+    --color-bg-card:     #0b1a27;
+    --color-gold:        #c89b3c;
+    --color-gold-light:  #f0e6d2;
+    --color-cyan:        #0ac8b9;
+    --color-text:        #dde3ea;
+    --color-text-muted:  #6b7e8f;
+    --color-border-gold: rgba(200,155,60,0.3);
+    --font-display:      'Cinzel', Georgia, serif;
+    --font-body:         'Inter', system-ui, sans-serif;
+    --radius-lg:         16px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    background: var(--color-bg);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(10,200,185,0.07), transparent),
+        radial-gradient(ellipse 60% 40% at 90% 80%, rgba(200,155,60,0.04), transparent);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+/* Page wrapper */
+.post-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Header */
+.post-header-bar {
+    width: 100%;
+    background: #050d16;
+    border-bottom: 1px solid var(--color-border-gold);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.post-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.post-logo__img {
+    width: 32px;
+    filter: drop-shadow(0 0 8px rgba(200,155,60,0.5));
+}
+
+.post-logo__text {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--color-gold-light);
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.post-logo__text span { color: var(--color-cyan); }
+
+/* Main */
+.post-main {
+    width: 100%;
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.post-loading {
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: 60px;
+    font-style: italic;
+}
+
+/* Card */
+.post-card-full {
+    background: #0b1a27;
+    border: 1px solid var(--color-border-gold);
+    border-left: 4px solid var(--color-cyan);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 20px rgba(200,155,60,0.05);
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform:translateY(10px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+
+.post-card-full__header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.post-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid var(--color-border-gold);
+    object-fit: cover;
+    background: #07101a;
+}
+
+.post-usuario {
+    font-weight: 700;
+    color: var(--color-gold);
+    font-size: 1rem;
+}
+
+.post-meta {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+.post-contenido {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    margin-bottom: 16px;
+    word-break: break-word;
+}
+
+.post-imagen {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 16px;
+}
+
+.post-reactions-bar {
+    display: flex;
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.post-reaction {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.post-reaction strong { color: var(--color-text); margin-left: 4px; }
+
+/* CTA */
+.post-cta {
+    background: linear-gradient(135deg, #0b1a27, #091624);
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    text-align: center;
+    animation: fadeIn 0.5s ease 0.2s both;
+}
+
+.post-cta__text {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--color-gold);
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+.post-cta__btn {
+    display: inline-block;
+    background: var(--color-cyan);
+    color: #020e14;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 20px rgba(10,200,185,0.4);
+    margin-bottom: 16px;
+}
+.post-cta__btn:hover {
+    background: #0ee8d8;
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(10,200,185,0.6);
+}
+
+.post-cta__sub {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+/* Comentarios */
+.post-comments {
+    background: #0b1a27;
+    border: 1px solid var(--color-border-gold);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    animation: fadeIn 0.5s ease 0.3s both;
+}
+
+.post-comments__title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--color-gold);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.comment-item-single {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.comment-item-single:last-child { border-bottom: none; }
+
+.comment-item-single__user {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-gold);
+    margin-bottom: 3px;
+}
+
+.comment-item-single__text {
+    font-size: 0.9rem;
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+.post-comment-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.post-comment-input {
+    flex: 1;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(10,200,185,0.2);
+    border-radius: 6px;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    padding: 9px 14px;
+    transition: border-color 0.2s;
+}
+.post-comment-input:focus {
+    outline: none;
+    border-color: var(--color-cyan);
+}
+.post-comment-input::placeholder { color: #3d5166; }
+
+.post-comment-btn {
+    background: var(--color-cyan);
+    color: #020e14;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    padding: 9px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.post-comment-btn:hover { background: #0ee8d8; }
+
+.post-comment-login {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+.post-comment-login a { color: var(--color-cyan); }
+
+/* Botón volver */
+.post-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    text-decoration: none;
+    padding: 8px 0;
+    transition: color 0.2s;
+    margin-bottom: 8px;
+}
+.post-back-btn:hover { color: var(--color-cyan); }
+/* =========================================
+   RESPONSIVE MÓVIL — post.html
+   ========================================= */
+@media (max-width: 600px) {
+    .post-header-bar { padding: 10px 16px; }
+    .post-logo__img { width: 26px; }
+    .post-logo__text { font-size: 0.9rem; }
+
+    .post-main {
+        padding: 16px 12px;
+        gap: 14px;
+    }
+
+    .post-back {
+        font-size: 0.82rem;
+        padding: 6px 0;
+    }
+
+    /* Card del post */
+    .post-card-single { padding: 14px; border-radius: 10px; }
+    .post-card-single .user-avatar { width: 36px; height: 36px; }
+    .post-author-name { font-size: 0.9rem; }
+    .post-meta { font-size: 0.7rem; }
+    .post-body { font-size: 0.9rem; line-height: 1.6; }
+    .post-image { border-radius: 8px; }
+
+    /* Reacciones */
+    .post-reactions { gap: 8px; flex-wrap: wrap; }
+    .reaction-btn { padding: 7px 14px; font-size: 0.82rem; min-height: 36px; }
+
+    /* Comentarios */
+    .comments-section { padding: 14px; border-radius: 10px; }
+    .comments-title { font-size: 0.85rem; }
+    .comment-item-single { padding: 10px 0; }
+    .comment-item-single__user { font-size: 0.82rem; }
+    .comment-item-single__text { font-size: 0.88rem; }
+
+    /* Input comentario */
+    .comment-form { flex-direction: column; gap: 8px; }
+    .comment-form input { width: 100%; font-size: 0.9rem; }
+    .comment-form button { width: 100%; padding: 10px; }
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación — Lolcito.online</title>
+    <link rel="icon" type="image/webp" href="/shaco.webp">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #0a1628;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: #0b1a27;
+            border: 1px solid rgba(200,155,60,0.3);
+            border-radius: 20px;
+            padding: 48px 40px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: aparecer 0.4s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+
+        .logo img { width: 40px; height: 40px; border-radius: 50%; }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #c89b3c;
+            letter-spacing: 2px;
+        }
+
+        .logo-text span { color: #0ac8b9; }
+
+        .icono {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .titulo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .descripcion {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #8fa3b1;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 36px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn:hover { opacity: 0.85; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0ac8b9, #0a9e92);
+            color: #0a1628;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #6b7e8f;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Estados */
+        .estado-ok    .titulo { color: #0ac8b9; }
+        .estado-ya    .titulo { color: #c89b3c; }
+        .estado-error .titulo { color: #e84040; }
+        .estado-ok    { border-color: rgba(10,200,185,0.3); }
+        .estado-error { border-color: rgba(232,64,64,0.3); }
+    </style>
+</head>
+<body>
+<div class="card" id="card">
+    <div class="logo">
+        <img src="/shaco.webp" alt="Shaco" onerror="this.style.display='none'">
+        <span class="logo-text">LOLCITO<span>.ONLINE</span></span>
+    </div>
+
+    <span class="icono" id="icono">⏳</span>
+    <h1 class="titulo" id="titulo">Verificando...</h1>
+    <p class="descripcion" id="descripcion">Un momento, estamos confirmando tu cuenta.</p>
+    <div id="acciones"></div>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const ok = params.get('ok');
+    const card = document.getElementById('card');
+
+    const estados = {
+        '1': {
+            clase: 'estado-ok',
+            icono: '✅',
+            titulo: '¡Cuenta verificada!',
+            desc: 'Ya eres parte de La Grieta. Puedes ingresar y empezar a publicar, buscar duo y chatear con la comunidad.',
+            btn: `<a href="/" class="btn btn-primary">⚔️ Entrar a La Grieta</a>`
+        },
+        '2': {
+            clase: 'estado-ya',
+            icono: '🔔',
+            titulo: 'Ya estabas verificado',
+            desc: 'Tu cuenta ya fue verificada anteriormente. Puedes ingresar normalmente.',
+            btn: `<a href="/" class="btn btn-primary">🔥 Ir al inicio</a>`
+        },
+        '0': {
+            clase: 'estado-error',
+            icono: '❌',
+            titulo: 'Link inválido o expirado',
+            desc: 'El link de verificación no es válido o ya expiró. Los links duran 24 horas. Registrate de nuevo para recibir uno nuevo.',
+            btn: `<a href="/" class="btn btn-secondary">← Volver al inicio</a>`
+        }
+    };
+
+    const estado = estados[ok] || estados['0'];
+    card.classList.add(estado.clase);
+    document.getElementById('icono').textContent = estado.icono;
+    document.getElementById('titulo').textContent = estado.titulo;
+    document.getElementById('descripcion').textContent = estado.desc;
+    document.getElementById('acciones').innerHTML = estado.btn;
+</script>
+</body>
+</html>

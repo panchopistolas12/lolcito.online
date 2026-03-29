@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — Lolcito.online</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="/shaco.webp">
+    <link rel="apple-touch-icon" href="/shaco.webp">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="admin-login" class="login-screen">
+    <div class="login-box">
+        <img src="shaco.webp" alt="Admin" class="login-logo">
+        <h1 class="login-title">Panel Admin</h1>
+        <p class="login-subtitle">Lolcito.online</p>
+        <form id="form-admin-login" novalidate>
+            <label class="form-label" for="admin-email">Correo</label>
+            <input type="email" id="admin-email" class="form-input" placeholder="admin@lolcito.online" required>
+            <label class="form-label" for="admin-password">Contraseña</label>
+            <input type="password" id="admin-password" class="form-input" placeholder="••••••••" required>
+            <button type="submit" class="btn btn--primary btn--full">Entrar al Panel</button>
+            <p id="login-error" class="login-error" hidden>Credenciales incorrectas.</p>
+        </form>
+    </div>
+</div>
+
+<!-- PANEL -->
+<div id="admin-panel" hidden>
+
+    <header class="admin-header">
+        <div class="admin-header__inner">
+            <div class="admin-header__brand">
+                <img src="shaco.webp" alt="" class="admin-header__logo">
+                <span class="admin-header__title">Admin Panel</span>
+            </div>
+            <nav class="admin-nav">
+                <button class="admin-nav__btn admin-nav__btn--active" data-section="posts">📋 Posts</button>
+                <button class="admin-nav__btn" data-section="usuarios">👥 Usuarios</button>
+                <button class="admin-nav__btn" data-section="stats">📊 Stats</button>
+            </nav>
+            <button id="btn-admin-logout" class="btn btn--ghost">Cerrar Sesión</button>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <!-- POSTS -->
+        <section id="admin-section-posts" class="admin-section">
+            <div class="admin-section__header">
+                <h2 class="admin-section__title">Gestión de Posts</h2>
+                <div class="admin-filters">
+                    <select id="admin-filter-tipo" class="form-select" style="width:160px;">
+                        <option value="">Todos</option>
+                        <option value="DISCUSION">Discusión</option>
+                        <option value="MEME">Meme</option>
+                        <option value="RAGE">Rage</option>
+                        <option value="CLIP">Clip</option>
+                        <option value="BUSQUEDA_DUO">Duo</option>
+                    </select>
+                    <button class="btn btn--primary" onclick="cargarPostsAdmin()">Filtrar</button>
+                </div>
+            </div>
+            <div id="admin-posts-container" class="admin-table-wrap">
+                <p class="admin-loading">Cargando posts...</p>
+            </div>
+        </section>
+
+        <!-- USUARIOS -->
+        <section id="admin-section-usuarios" class="admin-section" hidden>
+            <div class="admin-section__header">
+                <h2 class="admin-section__title">Gestión de Usuarios</h2>
+                <div class="admin-search">
+                    <input
+                            type="text"
+                            id="admin-search-input"
+                            class="admin-search__input"
+                            placeholder="🔍 Buscar por nombre de invocador..."
+                            oninput="filtrarUsuarios(this.value)">
+                </div>
+            </div>
+            <div id="admin-usuarios-container" class="admin-table-wrap">
+                <p class="admin-loading">Cargando usuarios...</p>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section id="admin-section-stats" class="admin-section" hidden>
+            <h2 class="admin-section__title" style="margin-bottom:20px;">Estadísticas</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-card__icon">📋</span>
+                    <span class="stat-card__value" id="stat-posts">—</span>
+                    <span class="stat-card__label">Posts Totales</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-card__icon">👥</span>
+                    <span class="stat-card__value" id="stat-usuarios">—</span>
+                    <span class="stat-card__label">Usuarios</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-card__icon">⚔️</span>
+                    <span class="stat-card__value" id="stat-duos">—</span>
+                    <span class="stat-card__label">Solicitudes Duo</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-card__icon">🚨</span>
+                    <span class="stat-card__value" id="stat-reportados">—</span>
+                    <span class="stat-card__label">Posts Reportados</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
