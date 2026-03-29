@@ -1,9 +1,9 @@
-# ⚔️ Lolcito.online
+#  Lolcito.online
 
 La comunidad definitiva para jugadores de League of Legends en LAS y LAN.
 Busca tu dúo ideal, comparte clips, sube memes y discute sobre el meta en nuestra propia Grieta del Invocador.
 
-## 🚀 Tecnologías Utilizadas
+##  Tecnologías Utilizadas
 
 **Backend:**
 * Java
@@ -20,7 +20,7 @@ Busca tu dúo ideal, comparte clips, sube memes y discute sobre el meta en nuest
 * **Fushiguro03:** Diseño gráfico, Ilustraciones (Teemo).
 * **Chita Manchitas (panchopistolas12):** Desarrollo Frontend, Backend y Arquitectura web.
 
-## 🛠️ Cómo ejecutar el proyecto en local
+##  Cómo ejecutar el proyecto en local
 
 Si eres parte del equipo y quieres correr el proyecto en tu computadora, sigue estos pasos:
 
